@@ -1,4 +1,4 @@
-"""Tests for the one-time purchase kit (server_code/Items.py). Same file in every app (tools/payments_rollout.py).
+"""Tests for the one-time purchase kit (server_code/ItemShop.py). Same file in every app (tools/payments_rollout.py).
 
     python tools/testing/test_items.py      -> prints ALL OK, or the first failure
 """
@@ -25,7 +25,7 @@ import anvil.server  # noqa: E402
 import anvil.users  # noqa: E402
 from anvil.tables import app_tables as T  # noqa: E402
 
-I = importlib.import_module("app.Items")
+I = importlib.import_module("app.ItemShop")
 # the test's own catalogue (the app's items_config.py may sell other things)
 I.CFG = type("Cfg", (), {"APP_NAME": "Test", "PRODUCTS": {
     "book_pdf": {"name": "PDF", "price": 12, "per_ref": True},

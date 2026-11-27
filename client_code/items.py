@@ -1,11 +1,11 @@
-"""One-time purchases on the page side (server: Items.py; same file in every app).
+"""One-time purchases on the page side (server: ItemShop.py; same file in every app).
 
     items.gate_on()                       True once a Stripe key is set (show prices / buy buttons only then)
     items.owns("book_pdf", book_id)       has this person bought it (True for unlock products while the gate is off)
     items.gate("book_pdf", book_id)       True if owned; otherwise shows the offer for it and returns False
     items.offer("boost", job_id, back="#job/12")   shows the offer (boosts, supporter buttons)
     items.handle_return()                 call once at start-up, before router.start(): finishes #item/<session>
-The server must check too (Items.owns(...)); the page check gives a friendly offer, not security.
+The server must check too (ItemShop.owns(...)); the page check gives a friendly offer, not security.
 """
 import anvil.server
 from anvil.js import window

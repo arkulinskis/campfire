@@ -15,9 +15,9 @@ Switching on: OFF until the App Secret `stripe_secret_key` (sk_/rk_). While off,
 so the app behaves as today, and nothing is for sale.
 
 Server checks elsewhere:
-    from . import Items
-    if not Items.owns(user, "book_pdf", book_id): return <fail with Items.LOCKED_MESSAGE>
-    Items.active_refs("boost")   -> set of refs with a boost running (sort them first)
+    from . import ItemShop
+    if not ItemShop.owns(user, "book_pdf", book_id): return <fail with Items.LOCKED_MESSAGE>
+    ItemShop.active_refs("boost")   -> set of refs with a boost running (sort them first)
 Webhook (optional): <app>/_/api/items/stripe, App Secret `stripe_webhook_secret`; events checkout.session.completed,
 payment_intent.succeeded, payment_intent.canceled, charge.refunded, charge.dispute.created.
 """
@@ -180,6 +180,15 @@ def owns(user, code, ref=None):
     return any(_live(r) for r in app_tables.item_purchases.search(**q))
 
 
+def _bought(user, code, ref=None):
+    """Bought for real (no admin shortcut, gate assumed on): used before checkout, so admins can test-buy."""
+    p = product(code) or {}
+    q = {"user": user, "product": code}
+    if p.get("per_ref"):
+        q["ref"] = _text(ref, 120)
+    return any(_live(r) for r in app_tables.item_purchases.search(**q))
+
+
 def active_refs(code):
     """Refs with a live purchase of `code` (e.g. the jobs boosted right now). Empty while the gate is off."""
     if not gate_on():
@@ -226,7 +235,7 @@ def items_checkout(code, ref=None, back=""):
     ref = _text(ref, 120) if p.get("per_ref") else ""
     if p.get("per_ref") and not ref:
         return _fail("Choose what this is for first.")
-    if p["kind"] == "unlock" and user is not None and owns(user, code, ref):
+    if p["kind"] == "unlock" and user is not None and _bought(user, code, ref):
         return _fail("You already have this.")
     origin = (anvil.server.get_app_origin() or "").rstrip("/")
     back = back if re.fullmatch(r"#[\w\-/.%]*", back or "") else "#"
