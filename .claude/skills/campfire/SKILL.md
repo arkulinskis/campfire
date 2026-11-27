@@ -195,6 +195,9 @@ tools/                     check.py, assets.py, build_icons.py, make_icons.py, u
   to server tests. Deploy, then the Schema Mismatch step. Personal data -> the legal kit (below).
 - **New server function:** in a server module + tests in tools/testing/test_server.py (happy path, bad input,
   someone not allowed; public ones in `PUBLIC`).
+- **Payments (branch `payments`):** supporter items only (kit `item`, guest checkout, `items_config.py`); the link is in
+  Layouts/Shell (`support_link`, checked once on the first reading page). `state.me()` returns None for the kit. A new
+  thank-you: add it to PRODUCTS with `"guest": True` and offer it with `items.offer(code)`.
 - **Demo content:** DemoData.py (`is_demo=True`, `DEMO_TABLES`, children first).
 - **Restyle:** tokens at the top of app.css (light and dark blocks), fonts in head_html, the spinner in theme.css
   (`python -I APP_MAKER/tools/loaders.py apply campfire <preset>`), `LEGAL_THEME` in startup.py.

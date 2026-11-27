@@ -8,4 +8,6 @@ session_guard.start()  # an expired server session reloads quietly instead of "S
 LEGAL_THEME = {"accent": "#b4501a"}  # colours for the Privacy & Terms page (the ember of app.css, dark enough to read)
 
 legal.setup(LEGAL_THEME)
+from . import items  # payments: free until the App Secret stripe_secret_key is set
+items.handle_return()
 router.start()

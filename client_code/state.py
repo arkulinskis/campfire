@@ -15,6 +15,12 @@ import anvil.server
 from anvil import Notification
 from anvil.js import window
 
+
+def me():
+    """Campfire has no accounts: nobody is ever signed in (asked by the shared payments kit, items.py)."""
+    return None
+
+
 def toast(message, kind=None):
     timeout = 6.5 if kind == "error" else 3.2
     try:

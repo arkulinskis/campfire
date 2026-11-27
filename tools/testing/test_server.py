@@ -266,8 +266,13 @@ assert "sid" in r["tables"]["embers"] and r["tables"]["no_such_table"] is None, 
 # ---------------------------------------------------------------------------------- every callable is public on purpose
 # Campfire has no accounts. Every callable must be listed here, so a new one gets a second look.
 PUBLIC = {"admin_status_report",  # checks for an admin itself (AppStatus._require_admin)
-          "log_client_error", "session_ping", "ember_heartbeat", "circle_act", "circle_say", "circle_rename", "circle_invite", "legal_state", "legal_accept"}
+          "log_client_error", "session_ping", "ember_heartbeat", "circle_act", "circle_say", "circle_rename", "circle_invite", "legal_state", "legal_accept",
+          "items_status", "items_checkout", "items_confirm"}  # supporter payments (Items.py): guest checkout, off until the Stripe key
+# Items.py's admin_* callables need a signed-in admin (require_user=True + Items._require_admin); Campfire has no
+# accounts, so nobody can call them. Every other callable must be in PUBLIC.
 for name in sorted(anvil.server.CALLABLES):
+    if name.startswith("admin_items") and anvil.server.CALLABLES[name][1]:
+        continue
     assert name in PUBLIC, "%s is a new public callable: check its input and add it to PUBLIC in test_server.py" % name
 
 print("ALL OK (%d server functions)" % len(anvil.server.CALLABLES))

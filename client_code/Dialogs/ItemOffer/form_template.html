@@ -1,0 +1,15 @@
+<div class="ui item-offer">
+  <h2 class="dlg-h"><anvil-component type="Label" name="title_label"></anvil-component></h2>
+  <div class="ui-stack">
+    <anvil-component type="Label" name="price_label" prop:role='["stat-num"]'></anvil-component>
+    <anvil-component type="Label" name="desc_label"></anvil-component>
+    <anvil-component type="Label" name="note_label" prop:role='["fine-print"]'></anvil-component>
+    <anvil-component type="Label" name="message" prop:role='["msg-error"]' prop:visible="false"></anvil-component>
+    <anvil-component type="Label" name="test_note" prop:text="Test mode: pay with card 4242 4242 4242 4242, any future date, any CVC." prop:role='["fine-print"]' prop:visible="false"></anvil-component>
+    <div class="ui-row end">
+      <anvil-component type="Button" name="close_button" prop:text="Not now" prop:role='["btn", "btn-ghost"]'></anvil-component>
+      <anvil-component type="Button" name="buy_button" prop:text="Buy" prop:role='["btn", "btn-primary"]'></anvil-component>
+    </div>
+    <anvil-component type="Label" name="secure_note" prop:text="Secure checkout by Stripe." prop:role='["fine-print"]'></anvil-component>
+  </div>
+</div>

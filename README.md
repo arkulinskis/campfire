@@ -133,6 +133,15 @@ fire itself is a JavaScript engine (three.js r158 + Campfire's own simulation, w
   burning (paused on screen, sound on) while it is open.
 - Privacy & Terms (legal kit, no accounts) and Submit feedback (Prepsto `44beb5s`) in the intro, settings and footer.
 
+## Supporter payments ($5 / $15, no account)
+
+Nothing is locked. Once the App Secret `stripe_secret_key` is set, a small **Support Campfire** link appears in the
+footer of the reading pages (never on the fire): a $5 or $15 thank-you through Stripe Checkout, no sign-in needed
+(products in `server_code/items_config.py`, `"guest": True`, captured straight away). Campfire has no admin page, so
+purchases show in the Stripe dashboard and in the `item_purchases` table. Off (the app exactly as before) until that
+secret is set. Kit: `server_code/Items.py`, `client_code/items.py`, `Dialogs/ItemOffer` (shared, don't edit here;
+`Dialogs/ItemSales` comes with the kit but is unused). Setup: `APP_MAKER/money/lifetime/STRIPE_SETUP.md`.
+
 ## Setting it up in Anvil (once)
 
 1. Anvil editor: **Create app → Clone from GitHub**, paste `https://github.com/arkulinskis/campfire`.
