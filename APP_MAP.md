@@ -6,7 +6,7 @@
 around them with an offset instead of whole files.
 
 **What it is:** A campfire simulated live: fluid-simulated flames, crackles made by chance, logs that char and fall in. Three campsites, a sleep timer, no sign-up.
-**Live:** https://campfire.anvil.app/ · **Repo:** github.com/arkulinskis/campfire · **Layout:** native Anvil Forms · **Deploy:** master
+**Live:** https://campfire.arvifun.com/ · **Repo:** github.com/arkulinskis/campfire · **Layout:** native Anvil Forms · **Deploy:** master
 **Guide** (workflow, design rules, product knowledge): `.claude/skills/campfire/SKILL.md`
 
 ## How to change it

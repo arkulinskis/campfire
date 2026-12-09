@@ -6,7 +6,7 @@ at one of three campsites. No accounts, no sign-up. Built on [Anvil](https://anv
 fire itself is a JavaScript engine (three.js r158 + Campfire's own simulation, world and sound) in `theme/assets/cf-*.js`.
 
 - **App repo:** github.com/arkulinskis/campfire (branch `master`). Anvil pulls `master`.
-- **Live:** https://campfire.anvil.app
+- **Live:** https://campfire.arvifun.com
 
 ## What it does
 

@@ -66,7 +66,7 @@ SEO = {
   ]
  ],
  "free": True,
- "site": "https://campfire.anvil.app",
+ "site": "https://campfire.arvifun.com",
  "updated": "2026-11-16",
  "icon": "icon-512.png",
  "colors": {
