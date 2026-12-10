@@ -203,10 +203,9 @@ db_schema:
     server: full
     title: Users
 metadata:
-  description: 'A campfire simulated live: fluid-simulated flames, crackles made by chance, logs that char and fall in. Three
-    campsites, a sleep timer, no sign-up.'
-  logo_img: asset:icon-512.png
-  title: 'Campfire: a real fire, simulated live in your browser'
+  description: "A campfire simulated live: fluid-simulated flames, crackles made by chance, logs that char and fall in. Three campsites, a sleep timer, no sign-up."
+  logo_img: "asset:icon-512.png"
+  title: "Campfire: a real fire, simulated live in your browser"
 name: Campfire
 native_deps:
   head_html: |
