@@ -209,7 +209,7 @@ metadata:
 name: Campfire
 native_deps:
   head_html: |
-    <script src="_/theme/legal-kit.js?v=4ae2c22d1a"></script>
+    <script src="_/theme/legal-kit.js?v=cf4e5a1efc"></script>
     <!-- seo:start (APP_MAKER/seo: edit seo/apps/campfire.json and run seo.py, not here) -->
     <link rel="canonical" href="https://campfire.arvifun.com/">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
