@@ -67,7 +67,111 @@ SEO = {
  ],
  "free": True,
  "site": "https://campfire.arvifun.com",
- "updated": "2026-12-09",
+ "guides": [
+  {
+   "path": "/best-firewood-for-a-campfire",
+   "title": "Best firewood for a campfire: how each wood burns",
+   "description": "Pine, birch, maple or oak? How common firewoods burn, crackle and smell, why dry wood matters, how to lay a fire that lasts, and how to put it out.",
+   "intro": [
+    "A good campfire uses more than one wood: something that catches fast, something that burns bright, and something that turns into coals and stays. Dryness matters even more than the species."
+   ],
+   "sections": [
+    {
+     "h2": "How common woods burn",
+     "paras": [],
+     "table": {
+      "head": [
+       "Wood",
+       "Lights",
+       "Burns",
+       "Known for"
+      ],
+      "rows": [
+       [
+        "Pine",
+        "Very easily",
+        "Fast and bright",
+        "Resin that snaps, sparks and smokes"
+       ],
+       [
+        "Birch",
+        "Easily",
+        "Bright and lively",
+        "Papery bark that makes excellent tinder"
+       ],
+       [
+        "Maple",
+        "Slowly",
+        "Long and steady",
+        "Hot coals and little fuss"
+       ],
+       [
+        "Oak",
+        "Slowly",
+        "Very long",
+        "Heavy logs that need long drying"
+       ],
+       [
+        "Cedar",
+        "Easily",
+        "Quick",
+        "A sweet smell and lots of crackle"
+       ]
+      ]
+     },
+     "after": [
+      "Softwoods such as pine and cedar start a fire. Hardwoods such as maple and oak keep it."
+     ]
+    },
+    {
+     "h2": "Why wood crackles",
+     "paras": [
+      "Small pockets of water and resin inside the log heat up, turn to gas and burst through the wood. That is the pop, and the spark that comes with it. Very dry hardwood is quieter; resinous softwood is the noisy one."
+     ]
+    },
+    {
+     "h2": "Is it dry enough?",
+     "paras": [
+      "Dry logs feel light, have cracks in the ends and sound hollow when you knock two together. Wet wood hisses, steams and smokes. Split logs dry much faster than round ones."
+     ]
+    },
+    {
+     "h2": "Build it to last",
+     "paras": [
+      "Put tinder in the middle, then finger-thick sticks, then two or three small logs with gaps between them. Fire needs air as much as wood. Add one log at a time once there are coals."
+     ]
+    },
+    {
+     "h2": "Put it out properly",
+     "paras": [
+      "Check local fire rules first. Pour on water, stir, and pour again until it stops hissing. If the ashes are too hot to hold your hand just above, it is not out."
+     ]
+    },
+    {
+     "h2": "No wood at hand?",
+     "paras": [
+      "Campfire is a live simulated fire in your browser with nine woods that behave differently. You can strike a match, add a damp branch and hear it hiss, stir the coals, or set a sleep timer and let it burn down."
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Should you burn driftwood or painted wood?",
+     "No. Painted, treated or sea-soaked wood can release harmful smoke. Burn clean, untreated wood."
+    ],
+    [
+     "Can I bring firewood from home when I travel?",
+     "Better not: it can carry insects that kill trees, and some areas ban it. Buy it near where you will burn it."
+    ]
+   ]
+  }
+ ],
+ "hub": [
+  "ArviFun",
+  "https://arvifun.com/",
+  "Games, creative studios and apps for doing things together with friends and family."
+ ],
+ "updated": "2026-12-23",
  "icon": "icon-512.png",
  "colors": {
   "bg": "#07080a",
@@ -152,6 +256,8 @@ def llms_txt(o):
     pages = [[g["title"], g["path"]] for g in guides()] + list(s.get("pages") or [])
     if pages:  # more pages worth reading: [title, path]
         out += ["## Pages", ""] + ["- [%s](%s%s)" % (n, o, p) for n, p in pages] + [""]
+    for sec in s.get("hub_sections") or []:
+        out += ["## %s" % sec["name"], ""] + ["- [%s](%s): %s" % (n, u, d) for n, u, d in sec["apps"]] + [""]
     if s.get("same_as"):
         out += ["## %s elsewhere" % s["name"], ""] + ["- %s" % u for u in s["same_as"]] + [""]
     if s.get("keywords"):
@@ -323,9 +429,22 @@ Questions: <a href="mailto:arkvital@outlook.com">arkvital@outlook.com</a>. A sho
        "desc": e(s["description"]), "kw": e(", ".join(s.get("keywords", []))), "o": e(o), "icon": e(s.get("icon", "og-image.png")),
        "ld": _ld(o), "style": _style(), "title": e(s["title"]), "paras": paras, "who": who,
        "dis": ("<p>%s</p>" % e(s["disambiguation"])) if s.get("disambiguation") else "",
-       "guide_block": _guide_list(o) + "\n" if guides() else "",
+       "guide_block": (_guide_list(o) + "\n" if guides() else "") + _apps_list() + _hub_link(),
        "feat_block": ("<h2>What you can do</h2><ul>%s</ul>" % feats) if feats else "",
        "faq_block": ("<h2>Questions</h2>%s" % faq) if faq else ""}
+
+
+def _apps_list():
+    """Hub sites only (from portfolio.json): plain links to every app of the hub, so crawlers find them without JavaScript."""
+    e = html.escape
+    return "".join("<h2>%s</h2><ul>%s</ul>\n" % (e(sec["name"]), "".join(
+        '<li><a href="%s">%s</a>: %s</li>' % (e(u), e(n), e(d)) for n, u, d in sec["apps"])) for sec in SEO.get("hub_sections") or [])
+
+
+def _hub_link():
+    """Apps that belong to a hub (portfolio.json): one plain link back to it."""
+    h, e = SEO.get("hub"), html.escape
+    return '<p>%s is part of <a href="%s">%s</a>: %s</p>\n' % (e(SEO["name"]), e(h[1]), e(h[0]), e(h[2])) if h else ""
 
 
 def _guide_list(o, skip=None):
